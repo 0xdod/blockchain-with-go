@@ -8,6 +8,7 @@ import (
 )
 
 type Block struct {
+	Nonce         int64
 	Timestamp     int64
 	Data          []byte
 	PrevBlockHash []byte
@@ -22,9 +23,7 @@ func (b *Block) SetHash() {
 }
 
 func NewBlock(data string, prevBlockHash []byte) *Block {
-	b := &Block{time.Now().Unix(), []byte(data), prevBlockHash, []byte{}}
-	b.SetHash()
-	return b
+	return &Block{0, time.Now().Unix(), []byte(data), prevBlockHash, []byte{}}
 }
 
 func NewGenesisBlock() *Block {
