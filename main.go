@@ -1,26 +1,9 @@
 package main
 
-import (
-	"fmt"
-	"strconv"
-)
-
 func main() {
-	bc := NewBlockchain()
+	bc := new(Blockchain)
 
-	bc.AddBlock("Send 1 BTC to Ivan")
-	bc.AddBlock("Send 2 more BTC to Ivan")
+	cli := CLI{bc}
 
-	for _, block := range bc.blocks {
-		pow := NewProofOfWork(block)
-		nonce, hash := pow.Run()
-		block.Hash = hash[:]
-		block.Nonce = nonce
-
-		fmt.Printf("Previous hash: %x\n", block.PrevBlockHash)
-		fmt.Printf("Data: %s\n", block.Data)
-		fmt.Printf("Hash: %x\n", block.Hash)
-		fmt.Printf("Pow: %s\n", strconv.FormatBool(pow.Validate()))
-		fmt.Println()
-	}
+	cli.Run()
 }
